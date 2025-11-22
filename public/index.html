@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>餐後運動小助手（血糖照護版）</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <h1>餐後運動小助手</h1>
+      <p class="subtitle">簡單紀錄、清楚建議，陪您一起穩定血糖</p>
+    </header>
+
+    <main>
+      <!-- 餐後運動建議 -->
+      <section class="card">
+        <h2>步驟一：看看今天適合怎麼動</h2>
+        <p class="intro">
+          先選擇「距離上一餐的時間」與「最近血糖狀況」，<br />
+          系統會給出適合中老年人的餐後運動建議。<br />
+          <strong>※ 實際狀況仍請以您的醫師／衛教師指示為主。</strong>
+        </p>
+
+        <form id="adviceForm">
+          <div class="form-row">
+            <label for="afterMealTime">距離上一餐時間</label>
+            <select id="afterMealTime" required>
+              <option value="">請選擇</option>
+              <option value="0-30">剛吃完（0～30 分鐘）</option>
+              <option value="30-60">飯後 30～60 分鐘</option>
+              <option value="60-120">飯後 1～2 小時</option>
+              <option value="180+">距離上一餐超過 3 小時</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="sugarStatus">最近血糖狀況</label>
+            <select id="sugarStatus" required>
+              <option value="">請選擇</option>
+              <option value="unknown">沒有特別量／不清楚</option>
+              <option value="high">常偏高（醫師說要多注意）</option>
+              <option value="low">曾有偏低或暈眩情形</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-primary">產生餐後運動建議</button>
+          <p id="adviceMessage" class="message"></p>
+        </form>
+
+        <div id="adviceBox" class="advice-box" style="display:none;">
+          <p class="advice-title">👟 今日建議：</p>
+          <ul id="adviceList"></ul>
+          <p class="advice-footer">
+            ※ 若出現胸悶、喘不過氣、暈眩、心跳過快等不適，<strong>請立刻停止運動並就醫。</strong>
+          </p>
+        </div>
+      </section>
+
+      <!-- 運動紀錄表 -->
+      <section class="card">
+        <h2>步驟二：記錄今天的運動</h2>
+        <p class="intro">
+          餐後走一走，可以幫助血糖慢慢下降。<br />
+          建議每週至少有 150 分鐘的中等強度運動（例如快走、騎腳踏車）。<br />
+          我們可以先從「每餐後 10～20 分鐘散步」開始。
+        </p>
+
+        <form id="exerciseForm">
+          <div class="form-row">
+            <label for="exDate">日期</label>
+            <input type="date" id="exDate" required />
+          </div>
+
+          <div class="form-row">
+            <label for="exTimePart">餐後時段</label>
+            <select id="exTimePart" required>
+              <option value="">請選擇</option>
+              <option value="早餐後">早餐後</option>
+              <option value="午餐後">午餐後</option>
+              <option value="晚餐後">晚餐後</option>
+              <option value="睡前">睡前散步</option>
+              <option value="其他">其他時間</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="exType">運動項目</label>
+            <input
+              type="text"
+              id="exType"
+              list="exTypeList"
+              placeholder="例如：慢走、快走、騎腳踏車、做家事..."
+              required
+            />
+            <datalist id="exTypeList">
+              <option value="餐後慢走"></option>
+              <option value="快走"></option>
+              <option value="騎腳踏車"></option>
+              <option value="健走"></option>
+              <option value="做家事（掃地、拖地）"></option>
+            </datalist>
+          </div>
+
+          <div class="form-row">
+            <label for="exDuration">運動時間（分鐘）</label>
+            <input
+              type="number"
+              id="exDuration"
+              min="5"
+              max="180"
+              step="5"
+              placeholder="建議一次 10～30 分鐘"
+              required
+            />
+          </div>
+
+          <div class="form-row">
+            <label for="exIntensity">運動強度</label>
+            <select id="exIntensity" required>
+              <option value="">請選擇</option>
+              <option value="輕度（可以聊天）">輕度（可以聊天）</option>
+              <option value="中等（微喘）">中等（微喘）</option>
+              <option value="偏重（很喘）">偏重（很喘，要小心）</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="exFeeling">運動後感受</label>
+            <select id="exFeeling" required>
+              <option value="">請選擇</option>
+              <option value="覺得精神不錯">覺得精神不錯</option>
+              <option value="有點累但可以接受">有點累但可以接受</option>
+              <option value="太喘或不舒服">太喘或不舒服</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-primary">
+            ＋ 儲存這次運動紀錄
+          </button>
+          <p id="exerciseMessage" class="message"></p>
+        </form>
+
+        <div class="summary">
+          <p>
+            本週累積運動時間：約
+            <span id="weeklyMinutes">0</span> 分鐘
+            （目標：至少 150 分鐘）
+          </p>
+        </div>
+
+        <div class="list-header">
+          <h3>運動紀錄表</h3>
+          <button id="clearRecords" class="btn-secondary">
+            清除全部紀錄
+          </button>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>日期</th>
+                <th>餐後時段</th>
+                <th>運動項目</th>
+                <th>時間（分）</th>
+                <th>強度</th>
+                <th>感受</th>
+              </tr>
+            </thead>
+            <tbody id="recordBody">
+              <!-- 由 main.js 動態填入 -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 控制血糖小提醒 -->
+      <section class="card">
+        <h2>控制血糖小提醒</h2>
+        <ul class="tips-list">
+          <li>規律運動前，先與醫師討論適合自己的強度與種類。</li>
+          <li>若使用胰島素或口服降糖藥，建議在長時間運動前後量血糖，留意是否有低血糖。</li>
+          <li>外出運動請隨身攜帶含糖點心或飲料，以備不時之需。</li>
+          <li>穿著好走的鞋子與舒適衣物，避免在太熱、太冷或空氣品質差的環境運動。</li>
+          <li>每天一點點，比一次做太多更安全、也更容易持之以恆。</li>
+        </ul>
+        <p class="tips-note">
+          ※ 本頁面僅提供一般衛教資訊，<strong>不能取代醫師診療與營養師建議。</strong><br />
+          若有胸痛、暈眩、嚴重喘不過氣，請立刻停止運動並就醫。
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
